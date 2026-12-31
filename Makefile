@@ -25,3 +25,16 @@ help:
 	@echo "  make rebuild Clean, then build (no-op)"
 	@echo "  make clean   Print a no-op clean message"
 	@echo "  make help    Show this help"
+
+# Standard fleet targets: every repository exposes setup/build/test/lint.
+.PHONY: setup
+setup:
+	@echo ".github: not applicable: this repository has no setup step."
+
+.PHONY: test
+test:
+	@echo ".github: not applicable: this repository has no test step."
+
+.PHONY: lint
+lint:
+	@echo ".github: not applicable: this repository has no lint step."
