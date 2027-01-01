@@ -1,41 +1,31 @@
-# soccentric-stm32
+# Lyra
 
-A complete, reproducible firmware baseline for the **STM32F767ZI** (NUCLEO-F767ZI): a dual-bank A/B bootloader with UART update and rollback, demo applications on three RTOS stacks, and the validation and factory tooling around them.
+Open-source firmware platform for the **STM32F767ZI** microcontroller on the NUCLEO-F767ZI board, from [SOCCENTRIC](https://github.com/Soccentric).
 
-**Project site:** https://soccentric-stm32.github.io/
+The bootloader and the applications share one serial protocol, HWLINK, over the board's ST-LINK USB port. The desktop tools use it to update, provision and check a board.
 
-## Bootloader
+Start with [bootloader](https://github.com/soccentric-lyra/bootloader), then pick a demo application.
 
-| Repository | What it is |
+Project site: https://soccentric-lyra.github.io/
+
+## Repositories
+
+| Repository | Purpose |
 |---|---|
-| [bootloader](https://github.com/soccentric-stm32/bootloader) | A/B bootloader: dual-bank, UART (HWLINK) update, CRC32, trial boot and rollback |
-| [bootloader-gui](https://github.com/soccentric-stm32/bootloader-gui) | BOOT Flasher: desktop GUI for the bootloader |
+| [bootloader](https://github.com/soccentric-lyra/bootloader) | A/B bootloader with serial update, trial boot and rollback (C) |
+| [bootloader-gui](https://github.com/soccentric-lyra/bootloader-gui) | Desktop app that flashes the bootloader and demo apps |
+| [app-c-freertos](https://github.com/soccentric-lyra/app-c-freertos) | Demo application in C on FreeRTOS |
+| [app-c-zephyr](https://github.com/soccentric-lyra/app-c-zephyr) | Demo application in C on Zephyr |
+| [app-rust-freertos](https://github.com/soccentric-lyra/app-rust-freertos) | Demo application in Rust on FreeRTOS |
+| [app-rust-embassy](https://github.com/soccentric-lyra/app-rust-embassy) | Demo application in Rust on Embassy |
+| [app-rust-zephyr](https://github.com/soccentric-lyra/app-rust-zephyr) | Demo application in Rust on Zephyr |
+| [factory-firmware](https://github.com/soccentric-lyra/factory-firmware) | First firmware on a new board; stores its factory data |
+| [factory-station](https://github.com/soccentric-lyra/factory-station) | Bench tool that loads, provisions and validates boards |
+| [factory-data-gui](https://github.com/soccentric-lyra/factory-data-gui) | Deprecated; replaced by factory-station |
+| [Lyra-Hardware-Reference-Design](https://github.com/soccentric-lyra/Lyra-Hardware-Reference-Design) | Reference board and enclosure |
 
-## Applications
+## Licensing
 
-| Repository | Stack |
-|---|---|
-| [app-c-freertos](https://github.com/soccentric-stm32/app-c-freertos) | C on FreeRTOS |
-| [app-c-zephyr](https://github.com/soccentric-stm32/app-c-zephyr) | C on Zephyr |
-| [app-rust-freertos](https://github.com/soccentric-stm32/app-rust-freertos) | Rust on FreeRTOS |
-| [app-rust-zephyr](https://github.com/soccentric-stm32/app-rust-zephyr) | Rust on Zephyr |
-| [app-rust-embassy](https://github.com/soccentric-stm32/app-rust-embassy) | Rust on Embassy |
+Free under AGPL-3.0 for personal use, education, research and prototyping. For closed-source products, contact info@soccentric.com for a production license.
 
-## Validation
-
-| Repository | What it is |
-|---|---|
-| [validation-firmware](https://github.com/soccentric-stm32/validation-firmware) | HWVAL: FreeRTOS hardware validation firmware |
-| [validation-gui](https://github.com/soccentric-stm32/validation-gui) | HWVAL Studio: PySide6 GUI for tests and firmware update |
-
-## Factory
-
-| Repository | What it is |
-|---|---|
-| [factory-firmware](https://github.com/soccentric-stm32/factory-firmware) | Writes `.sys`, `.cal` and `.diag` factory data over UART |
-| [factory-data-gui](https://github.com/soccentric-stm32/factory-data-gui) | Generates factory data files from CSV |
-| [factory-station](https://github.com/soccentric-stm32/factory-station) | End-of-line test and provisioning station |
-
-## Website
-
-[soccentric-stm32.github.io](https://github.com/soccentric-stm32/soccentric-stm32.github.io) hosts the project site.
+Contributions are welcome: see the [contributing guide](https://github.com/soccentric-lyra/.github/blob/master/CONTRIBUTING.md). Report security problems as described in the [security policy](https://github.com/soccentric-lyra/.github/blob/master/SECURITY.md), not in a public issue.
