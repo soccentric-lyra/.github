@@ -4,6 +4,8 @@ Notable changes to this repository, newest first.
 
 ## Unreleased
 
+- Expand the organization profile: start-here links, connection diagram and grouped repository tables.
+
 - Add the proprietary license notice, contributing guide, security policy and this changelog. License the repository under AGPL-3.0-only.
 
 ## 2026-12-23
